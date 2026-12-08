@@ -1,0 +1,3 @@
+[{"capability":"code","source":"index.html","outcome":"ported","status":"verified","next_action":"none"},
+{"capability":"data","source":"browser localStorage","outcome":"kept on device, same keys","status":"verified","next_action":"none"},
+{"capability":"auth","source":"none","outcome":"not applicable","status":"verified","next_action":"none"}]

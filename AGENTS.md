@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## StudentOS port
+- src/studentos/ holds the imported StudentOS app (markup, CSS, vanilla JS) rendered by src/routes/index.tsx; why: faithful migration of a single-file app, behaviour unchanged.
+- Workspace data stays in browser localStorage (keys `studentos_v3_*`); why: the original app is device-local with no accounts.

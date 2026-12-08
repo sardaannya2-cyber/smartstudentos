@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import studentCss from "../studentos/studentos.css?url";
+import { markup } from "../studentos/markup";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "StudentOS — Your student life, organized" },
+      { name: "description", content: "Plan tasks, timetable, attendance, exams, focus sessions and notes in one student workspace." },
+      { name: "theme-color", content: "#f4f5ff" },
+      { property: "og:title", content: "StudentOS — Your student life, organized" },
+      { property: "og:description", content: "Plan tasks, timetable, attendance, exams, focus sessions and notes in one student workspace." },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" },
+      { rel: "stylesheet", href: studentCss },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+let started = false;
+
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  useEffect(() => {
+    if (started) return;
+    started = true;
+    void import("../studentos/app.js").then((m) => m.initStudentOS());
+  }, []);
+  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
