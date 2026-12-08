@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "StudentOS — Everything You Need as a Student" },
       { name: "description", content: "Free student planner for tasks, timetable, attendance, exams and study time." },
       { name: "theme-color", content: "#6558e8" },
+      { name: "google-site-verification", content: "mCSdTnp7hkZ1U9fFQswe5M_IA89gE83gRjNdyCPzGio" },
       { property: "og:site_name", content: "StudentOS" },
       { property: "og:title", content: "StudentOS — Everything You Need as a Student" },
       { property: "og:description", content: "Free student planner for tasks, timetable, attendance, exams and study time." },
