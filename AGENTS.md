@@ -32,3 +32,8 @@ use the editor.
 ## StudentOS port
 - src/studentos/ holds the imported StudentOS app (markup, CSS, vanilla JS) rendered by src/routes/index.tsx; why: faithful migration of a single-file app, behaviour unchanged.
 - Workspace data stays in browser localStorage (keys `studentos_v3_*`); why: the original app is device-local with no accounts.
+
+## Public site and SEO
+- Public marketing pages (/, /features, /about) are React routes using src/components/site/SiteLayout and `pageHead()` from src/lib/seo.ts; the StudentOS workspace lives at /app with noindex; why: only marketing pages may be indexed, the workspace holds personal data.
+- Links into /app use `reloadDocument`; why: the vanilla app initialises once per page load.
+- Every route sets staticData.sitemap; /sitemap.xml is derived from the router.

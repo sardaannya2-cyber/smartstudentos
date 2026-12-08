@@ -1,0 +1,41 @@
+export const SITE_URL = "https://smartstudentos.lovable.app";
+export const SITE_NAME = "StudentOS";
+export const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+/** Full head() for a public marketing page: title, description, social cards and canonical. */
+export function pageHead(path: string, title: string, description: string, jsonLd: object[] = []) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:image", content: OG_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "StudentOS — Everything You Need as a Student" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: OG_IMAGE },
+    ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: jsonLd.map((d) => ({ type: "application/ld+json", children: JSON.stringify(d) })),
+  };
+}
+
+export function breadcrumb(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${SITE_URL}${it.path}`,
+    })),
+  };
+}
