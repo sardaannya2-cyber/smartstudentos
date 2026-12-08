@@ -12,8 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as ExamCountdownRouteImport } from './routes/exam-countdown'
 import { Route as FeaturesRouteImport } from './routes/features'
+import { Route as FreeStudentPlannerRouteImport } from './routes/free-student-planner'
+import { Route as HomeworkTrackerRouteImport } from './routes/homework-tracker'
+import { Route as OnlineTimetableMakerRouteImport } from './routes/online-timetable-maker'
+import { Route as PomodoroFocusTimerRouteImport } from './routes/pomodoro-focus-timer'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StudentAttendanceCalculatorRouteImport } from './routes/student-attendance-calculator'
+import { Route as ToolsRouteImport } from './routes/tools'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -30,9 +37,34 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExamCountdownRoute = ExamCountdownRouteImport.update({
+  id: '/exam-countdown',
+  path: '/exam-countdown',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeaturesRoute = FeaturesRouteImport.update({
   id: '/features',
   path: '/features',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FreeStudentPlannerRoute = FreeStudentPlannerRouteImport.update({
+  id: '/free-student-planner',
+  path: '/free-student-planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeworkTrackerRoute = HomeworkTrackerRouteImport.update({
+  id: '/homework-tracker',
+  path: '/homework-tracker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnlineTimetableMakerRoute = OnlineTimetableMakerRouteImport.update({
+  id: '/online-timetable-maker',
+  path: '/online-timetable-maker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PomodoroFocusTimerRoute = PomodoroFocusTimerRouteImport.update({
+  id: '/pomodoro-focus-timer',
+  path: '/pomodoro-focus-timer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -40,43 +72,119 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudentAttendanceCalculatorRoute =
+  StudentAttendanceCalculatorRouteImport.update({
+    id: '/student-attendance-calculator',
+    path: '/student-attendance-calculator',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/exam-countdown': typeof ExamCountdownRoute
   '/features': typeof FeaturesRoute
+  '/free-student-planner': typeof FreeStudentPlannerRoute
+  '/homework-tracker': typeof HomeworkTrackerRoute
+  '/online-timetable-maker': typeof OnlineTimetableMakerRoute
+  '/pomodoro-focus-timer': typeof PomodoroFocusTimerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/student-attendance-calculator': typeof StudentAttendanceCalculatorRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/exam-countdown': typeof ExamCountdownRoute
   '/features': typeof FeaturesRoute
+  '/free-student-planner': typeof FreeStudentPlannerRoute
+  '/homework-tracker': typeof HomeworkTrackerRoute
+  '/online-timetable-maker': typeof OnlineTimetableMakerRoute
+  '/pomodoro-focus-timer': typeof PomodoroFocusTimerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/student-attendance-calculator': typeof StudentAttendanceCalculatorRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/app': typeof AppRoute
+  '/exam-countdown': typeof ExamCountdownRoute
   '/features': typeof FeaturesRoute
+  '/free-student-planner': typeof FreeStudentPlannerRoute
+  '/homework-tracker': typeof HomeworkTrackerRoute
+  '/online-timetable-maker': typeof OnlineTimetableMakerRoute
+  '/pomodoro-focus-timer': typeof PomodoroFocusTimerRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/student-attendance-calculator': typeof StudentAttendanceCalculatorRoute
+  '/tools': typeof ToolsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/app' | '/features' | '/sitemap.xml'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/app'
+    | '/exam-countdown'
+    | '/features'
+    | '/free-student-planner'
+    | '/homework-tracker'
+    | '/online-timetable-maker'
+    | '/pomodoro-focus-timer'
+    | '/sitemap.xml'
+    | '/student-attendance-calculator'
+    | '/tools'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/app' | '/features' | '/sitemap.xml'
-  id: '__root__' | '/' | '/about' | '/app' | '/features' | '/sitemap.xml'
+  to:
+    | '/'
+    | '/about'
+    | '/app'
+    | '/exam-countdown'
+    | '/features'
+    | '/free-student-planner'
+    | '/homework-tracker'
+    | '/online-timetable-maker'
+    | '/pomodoro-focus-timer'
+    | '/sitemap.xml'
+    | '/student-attendance-calculator'
+    | '/tools'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/app'
+    | '/exam-countdown'
+    | '/features'
+    | '/free-student-planner'
+    | '/homework-tracker'
+    | '/online-timetable-maker'
+    | '/pomodoro-focus-timer'
+    | '/sitemap.xml'
+    | '/student-attendance-calculator'
+    | '/tools'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AppRoute: typeof AppRoute
+  ExamCountdownRoute: typeof ExamCountdownRoute
   FeaturesRoute: typeof FeaturesRoute
+  FreeStudentPlannerRoute: typeof FreeStudentPlannerRoute
+  HomeworkTrackerRoute: typeof HomeworkTrackerRoute
+  OnlineTimetableMakerRoute: typeof OnlineTimetableMakerRoute
+  PomodoroFocusTimerRoute: typeof PomodoroFocusTimerRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StudentAttendanceCalculatorRoute: typeof StudentAttendanceCalculatorRoute
+  ToolsRoute: typeof ToolsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,11 +210,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/exam-countdown': {
+      id: '/exam-countdown'
+      path: '/exam-countdown'
+      fullPath: '/exam-countdown'
+      preLoaderRoute: typeof ExamCountdownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/features': {
       id: '/features'
       path: '/features'
       fullPath: '/features'
       preLoaderRoute: typeof FeaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/free-student-planner': {
+      id: '/free-student-planner'
+      path: '/free-student-planner'
+      fullPath: '/free-student-planner'
+      preLoaderRoute: typeof FreeStudentPlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homework-tracker': {
+      id: '/homework-tracker'
+      path: '/homework-tracker'
+      fullPath: '/homework-tracker'
+      preLoaderRoute: typeof HomeworkTrackerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/online-timetable-maker': {
+      id: '/online-timetable-maker'
+      path: '/online-timetable-maker'
+      fullPath: '/online-timetable-maker'
+      preLoaderRoute: typeof OnlineTimetableMakerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pomodoro-focus-timer': {
+      id: '/pomodoro-focus-timer'
+      path: '/pomodoro-focus-timer'
+      fullPath: '/pomodoro-focus-timer'
+      preLoaderRoute: typeof PomodoroFocusTimerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -116,6 +259,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/student-attendance-calculator': {
+      id: '/student-attendance-calculator'
+      path: '/student-attendance-calculator'
+      fullPath: '/student-attendance-calculator'
+      preLoaderRoute: typeof StudentAttendanceCalculatorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -123,8 +280,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AppRoute: AppRoute,
+  ExamCountdownRoute: ExamCountdownRoute,
   FeaturesRoute: FeaturesRoute,
+  FreeStudentPlannerRoute: FreeStudentPlannerRoute,
+  HomeworkTrackerRoute: HomeworkTrackerRoute,
+  OnlineTimetableMakerRoute: OnlineTimetableMakerRoute,
+  PomodoroFocusTimerRoute: PomodoroFocusTimerRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StudentAttendanceCalculatorRoute: StudentAttendanceCalculatorRoute,
+  ToolsRoute: ToolsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

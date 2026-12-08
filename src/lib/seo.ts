@@ -39,3 +39,23 @@ export function breadcrumb(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function toolHead(path: string, name: string, title: string, description: string) {
+  return pageHead(path, title, description, [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name,
+      url: `${SITE_URL}${path}`,
+      description,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any (web browser)",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    },
+    breadcrumb([
+      { name: "Home", path: "/" },
+      { name: "Tools", path: "/tools" },
+      { name, path },
+    ]),
+  ]);
+}

@@ -75,6 +75,10 @@ function Home() {
           <Link to="/features" className="font-bold text-primary underline-offset-4 hover:underline">
             Learn how each StudentOS feature works →
           </Link>
+          {" · "}
+          <Link to="/tools" className="font-bold text-primary underline-offset-4 hover:underline">
+            Try the free tools without opening the app →
+          </Link>
         </p>
       </section>
 

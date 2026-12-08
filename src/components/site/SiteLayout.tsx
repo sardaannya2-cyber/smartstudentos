@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { TOOLS } from "@/lib/tools";
 
 function Logo() {
   return (
@@ -31,6 +32,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
           <Logo />
           <nav aria-label="Main" className="flex items-center gap-4 sm:gap-6">
+            <Link to="/tools" className={nav}>Tools</Link>
             <Link to="/features" className={nav}>Features</Link>
             <Link to="/about" className={nav}>About</Link>
             <Link to="/app" reloadDocument className="hidden rounded-lg bg-primary px-3 py-2 text-sm font-bold text-primary-foreground sm:inline-block">
@@ -51,6 +53,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/features" className={nav}>Features</Link>
             <Link to="/about" className={nav}>About</Link>
             <Link to="/app" reloadDocument className={nav}>Open app</Link>
+          </nav>
+          <nav aria-label="Student tools" className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2">
+            {TOOLS.map((t) => <Link key={t.to} to={t.to} className={nav}>{t.name}</Link>)}
           </nav>
         </div>
       </footer>
