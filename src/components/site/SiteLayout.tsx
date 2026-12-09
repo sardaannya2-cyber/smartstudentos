@@ -1,3 +1,4 @@
+
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
@@ -41,22 +42,59 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
+
       <main>{children}</main>
+
       <footer className="mt-20 border-t border-border">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="min-w-0">
-            <p className="font-extrabold">StudentOS</p>
-            <p className="mt-1 text-sm text-muted-foreground">Everything You Need as a Student.</p>
+        <div className="mx-auto max-w-6xl px-5 py-10">
+
+          <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xl font-extrabold">
+                  Learn Together. Grow Together.
+                </p>
+                <p className="mt-2 max-w-xl text-sm text-muted-foreground">
+                  Connect with students, share knowledge, discuss ideas
+                  and grow together with the StudentOS community.
+                </p>
+              </div>
+
+              <a
+                href="https://t.me/StudentOSGlobal"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#229ED9] px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
+              >
+                Join Telegram Community
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
-          <nav aria-label="Footer" className="flex flex-wrap gap-5">
-            <Link to="/" className={nav}>Home</Link>
-            <Link to="/features" className={nav}>Features</Link>
-            <Link to="/about" className={nav}>About</Link>
-            <Link to="/app" reloadDocument className={nav}>Open app</Link>
-          </nav>
-          <nav aria-label="Student tools" className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2">
-            {TOOLS.map((t) => <Link key={t.to} to={t.to} className={nav}>{t.name}</Link>)}
-          </nav>
+
+          <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="min-w-0">
+              <p className="font-extrabold">StudentOS</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Everything You Need as a Student.
+              </p>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap gap-5">
+              <Link to="/" className={nav}>Home</Link>
+              <Link to="/features" className={nav}>Features</Link>
+              <Link to="/about" className={nav}>About</Link>
+              <Link to="/app" reloadDocument className={nav}>Open app</Link>
+            </nav>
+
+            <nav aria-label="Student tools" className="flex flex-wrap gap-x-5 gap-y-2 sm:col-span-2">
+              {TOOLS.map((t) => (
+                <Link key={t.to} to={t.to} className={nav}>
+                  {t.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </footer>
     </div>
