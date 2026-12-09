@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## StudentOS port
-- src/studentos/ holds the imported StudentOS app (markup, CSS, vanilla JS) rendered by src/routes/index.tsx; why: faithful migration of a single-file app, behaviour unchanged.
+- src/studentos/ holds the imported StudentOS app (markup, CSS, vanilla JS) rendered by src/routes/app.tsx; why: faithful migration of a single-file app, behaviour unchanged.
 - Workspace data stays in browser localStorage (keys `studentos_v3_*`); why: the original app is device-local with no accounts.
 
 ## Public site and SEO
@@ -38,3 +38,5 @@ use the editor.
 - Links into /app use `reloadDocument`; why: the vanilla app initialises once per page load.
 - Every route sets staticData.sitemap; /sitemap.xml is derived from the router.
 - Standalone tool pages keep their data in localStorage keys `studentos_tools_*`, separate from the workspace; why: the vanilla workspace owns `studentos_v3_*`.
+- Browser-local tool state reads after mount and tolerates storage write failures; why: stable server rendering and usable controls when storage is unavailable.
+- The public header imports its logo through a CDN asset pointer, with a matching raster favicon in public/; why: lightweight image delivery and consistent branding.

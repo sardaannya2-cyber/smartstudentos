@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
+import logo from "@/assets/studentos-logo.webp.asset.json";
 
 function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2 font-extrabold text-foreground">
-      <img src="/favicon.svg" alt="" width={32} height={32} className="size-8" />
-      StudentOS
+    <Link to="/" className="shrink-0" aria-label="StudentOS home">
+      <img src={logo.url} alt="StudentOS — Everything You Need as a Student" width={120} height={80} className="h-20 w-30 object-contain" />
     </Link>
   );
 }
@@ -29,7 +29,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border bg-card/70">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3">
           <Logo />
           <nav aria-label="Main" className="flex items-center gap-4 sm:gap-6">
             <Link to="/tools" className={nav}>Tools</Link>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { btnCls, inputCls, ToolPage } from "@/components/tools/ToolPage";
 import { useStored } from "@/components/tools/useStored";
 import { toolHead } from "@/lib/seo";
@@ -12,14 +12,18 @@ export const Route = createFileRoute("/free-student-planner")({
 });
 
 type Task = { id: number; title: string; day: string; priority: "High" | "Medium" | "Low"; done: boolean };
-const todayISO = () => new Date().toLocaleDateString("en-CA");
+const todayISO = () => {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+};
 
 function Planner() {
   const [tasks, setTasks] = useStored<Task[]>("studentos_tools_planner", []);
   const [day, setDay] = useState("");
+  useEffect(() => setDay(todayISO()), []);
   const [title, setTitle] = useState("");
   const [priority, setPriority] = useState<Task["priority"]>("Medium");
-  const shownDay = day || todayISO();
+  const shownDay = day;
   const order = { High: 0, Medium: 1, Low: 2 };
   const list = tasks.filter((t) => t.day === shownDay).sort((a, b) => Number(a.done) - Number(b.done) || order[a.priority] - order[b.priority]);
   const done = list.filter((t) => t.done).length;
@@ -30,7 +34,7 @@ function Planner() {
       </label>
       <form className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]" onSubmit={(e) => {
         e.preventDefault();
-        const t = title.trim(); if (!t) return;
+        const t = title.trim(); if (!t || !shownDay) return;
         setTasks([...tasks, { id: Date.now(), title: t, day: shownDay, priority, done: false }]); setTitle("");
       }}>
         <input aria-label="Task" placeholder="e.g. Revise chapter 4" className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} />

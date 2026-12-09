@@ -14,7 +14,11 @@ export function useStored<T>(key: string, initial: T) {
     setReady(true);
   }, [key]);
   useEffect(() => {
-    if (ready) localStorage.setItem(key, JSON.stringify(value));
+    if (ready) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {
+        /* Keep the tool usable when browser storage is blocked or full. */
+      }
+    }
   }, [key, value, ready]);
   return [value, setValue] as const;
 }
