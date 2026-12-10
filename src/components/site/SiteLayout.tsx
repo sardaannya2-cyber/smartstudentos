@@ -5,24 +5,24 @@ import { TOOLS } from "@/lib/tools";
 
 
 
+
 function Logo() {
   return (
     <Link
       to="/"
-      className="shrink-0 flex items-center"
+      className="flex items-center shrink-0"
       aria-label="StudentOS home"
     >
       <img
         src="/favicon.png"
         alt="StudentOS"
-        width={150}
-        height={100}
-        className="h-[76px] w-[114px] object-contain"
+        className="h-16 w-auto object-contain"
+        width={120}
+        height={80}
       />
     </Link>
   );
 }
-
 
     >
       {/* StudentOS SVG Logo */}
