@@ -3,12 +3,25 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
 
+
 function Logo() {
   return (
     <Link
       to="/"
-      className="shrink-0 flex items-center gap-3"
+      className="shrink-0 flex items-center"
       aria-label="StudentOS home"
+    >
+      <img
+        src="/studentos-logo.webp"
+        alt="StudentOS - Everything You Need as a Student"
+        width={130}
+        height={90}
+        className="h-[76px] w-[130px] object-contain"
+      />
+    </Link>
+  );
+}
+
     >
       {/* StudentOS SVG Logo */}
       <svg
