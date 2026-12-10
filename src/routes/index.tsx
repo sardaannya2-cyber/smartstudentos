@@ -3,7 +3,7 @@ import { OpenAppButton, SiteLayout } from "@/components/site/SiteLayout";
 import { breadcrumb, pageHead, SITE_NAME, SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const description =
-  "StudentOS is a free student productivity platform with a planner, timetable maker, homework tracker, attendance calculator, exam countdown and Pomodoro timer.";
+  "StudentOS is a free online student planner and productivity platform. Track homework, manage your timetable, calculate attendance, plan exams and track study time.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -28,6 +28,7 @@ export const Route = createFileRoute("/")({
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
         audience: { "@type": "EducationalAudience", educationalRole: "student" },
       },
+      { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
       breadcrumb([{ name: "Home", path: "/" }]),
     ]),
   component: Home,
@@ -75,6 +76,10 @@ function Home() {
         <p className="mt-6 text-sm">
           <Link to="/features" className="font-bold text-primary underline-offset-4 hover:underline">
             Learn how each StudentOS feature works →
+          </Link>
+          {" · "}
+          <Link to="/free-student-planner" className="font-bold text-primary underline-offset-4 hover:underline">
+            Use the free student planner →
           </Link>
           {" · "}
           <Link to="/tools" className="font-bold text-primary underline-offset-4 hover:underline">

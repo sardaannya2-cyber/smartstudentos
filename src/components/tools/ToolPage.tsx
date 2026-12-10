@@ -17,6 +17,8 @@ export function ToolPage(props: {
   steps: string[];
   about: { q: string; a: string }[];
   related: ToolPath[];
+  heading?: string;
+  extra?: ReactNode;
 }) {
   const related = TOOLS.filter((t) => props.related.includes(t.to));
   return (
@@ -25,12 +27,13 @@ export function ToolPage(props: {
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <Link to="/" className="hover:underline">Home</Link> / <Link to="/tools" className="hover:underline">Tools</Link> / {props.title}
         </nav>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{props.title}</h1>
+        <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{props.heading ?? props.title}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{props.intro}</p>
         <section aria-label={props.title} className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
           {props.tool}
           <p className="mt-4 text-xs text-muted-foreground">Free, no sign-up. Anything you enter is saved only in this browser.</p>
         </section>
+        {props.extra}
         <section className="mt-12">
           <h2 className="text-2xl font-extrabold">How to use it</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-muted-foreground">
