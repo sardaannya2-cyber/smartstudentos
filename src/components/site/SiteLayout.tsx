@@ -10,13 +10,38 @@ function Logo() {
       className="shrink-0 flex items-center gap-3"
       aria-label="StudentOS home"
     >
-      <img
-        src="/synapse-logo.png"
-        alt="StudentOS Synapse Logo"
-        width={48}
-        height={48}
-        className="h-10 w-10 rounded-xl object-contain"
-      />
+      {/* StudentOS SVG Logo */}
+      <svg
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="shrink-0"
+        aria-label="StudentOS logo"
+        role="img"
+      >
+        <rect
+          width="44"
+          height="44"
+          rx="13"
+          fill="#0F766E"
+        />
+        <path
+          d="M12 15L22 10L32 15V27L22 34L12 27V15Z"
+          stroke="white"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 15L22 22L32 15M22 22V34"
+          stroke="white"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <circle cx="22" cy="22" r="3" fill="#FACC15" />
+      </svg>
+
       <span className="text-xl font-extrabold tracking-tight">
         StudentOS
       </span>
@@ -54,12 +79,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/tools" className={nav}>
               Tools
             </Link>
+
             <Link to="/features" className={nav}>
               Features
             </Link>
+
             <Link to="/about" className={nav}>
               About
             </Link>
+
             <Link
               to="/app"
               reloadDocument
@@ -75,12 +103,14 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       <footer className="mt-20 border-t border-border">
         <div className="mx-auto max-w-6xl px-5 py-10">
+
           <div className="mb-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
             <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
               <div>
                 <p className="text-xl font-extrabold">
                   Learn Together. Grow Together.
                 </p>
+
                 <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                   Connect with students, share knowledge, discuss ideas
                   and grow together with the StudentOS community.
@@ -102,6 +132,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto]">
             <div className="min-w-0">
               <p className="font-extrabold">StudentOS</p>
+
               <p className="mt-1 text-sm text-muted-foreground">
                 Everything You Need as a Student.
               </p>
@@ -111,12 +142,15 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <Link to="/" className={nav}>
                 Home
               </Link>
+
               <Link to="/features" className={nav}>
                 Features
               </Link>
+
               <Link to="/about" className={nav}>
                 About
               </Link>
+
               <Link to="/app" reloadDocument className={nav}>
                 Open app
               </Link>
@@ -138,3 +172,4 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     </div>
   );
 }
+
