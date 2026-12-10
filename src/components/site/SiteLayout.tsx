@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
 
 
+
 function Logo() {
   return (
     <Link
@@ -12,15 +13,16 @@ function Logo() {
       aria-label="StudentOS home"
     >
       <img
-        src="/studentos-logo.webp"
-        alt="StudentOS - Everything You Need as a Student"
-        width={130}
-        height={90}
-        className="h-[76px] w-[130px] object-contain"
+        src="/favicon.png"
+        alt="StudentOS"
+        width={150}
+        height={100}
+        className="h-[76px] w-[114px] object-contain"
       />
     </Link>
   );
 }
+
 
     >
       {/* StudentOS SVG Logo */}
