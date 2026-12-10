@@ -5,23 +5,19 @@ function Logo() {
   return (
     <Link
       to="/"
-      className="flex items-center gap-2 shrink-0"
+      className="flex items-center shrink-0"
       aria-label="StudentOS home"
     >
       <img
-        src="/studentos-logo.webp"
+        src="/favicon.png"
         alt="StudentOS Logo"
-        className="h-9 w-9 object-contain"
-        onError={(e) => {
-          e.currentTarget.style.display = "none";
-        }}
+        width={120}
+        height={80}
+        className="h-16 w-auto object-contain"
       />
-
-      <span className="text-xl font-bold tracking-tight">
-        StudentOS
-      </span>
     </Link>
   );
 }
 
 export default Logo;
+
