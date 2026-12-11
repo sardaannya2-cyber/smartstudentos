@@ -2,7 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
-import emblem from "@/assets/studentos-emblem-mark.webp.asset.json";
+import emblem from "@/assets/studentos-emblem-light.webp.asset.json";
 
 function Logo() {
   return (
