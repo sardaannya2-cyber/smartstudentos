@@ -39,4 +39,4 @@ use the editor.
 - Every route sets staticData.sitemap; /sitemap.xml is derived from the router.
 - Standalone tool pages keep their data in localStorage keys `studentos_tools_*`, separate from the workspace; why: the vanilla workspace owns `studentos_v3_*`.
 - Browser-local tool state reads after mount and tolerates storage write failures; why: stable server rendering and usable controls when storage is unavailable.
-- The public header imports its logo through a CDN asset pointer, with a matching raster favicon in public/; why: lightweight image delivery and consistent branding.
+- The public header and workspace sidebar import the emblem through a CDN asset pointer, with a matching raster favicon in public/; why: lightweight image delivery and consistent branding.

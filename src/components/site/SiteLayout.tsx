@@ -2,6 +2,7 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { TOOLS } from "@/lib/tools";
+import emblem from "@/assets/studentos-emblem-mark.webp.asset.json";
 
 function Logo() {
   return (
@@ -11,12 +12,13 @@ function Logo() {
       aria-label="StudentOS home"
     >
       <img
-        src="/favicon.png"
-        alt="StudentOS"
-        width={150}
-        height={100}
-        className="h-[76px] w-[130px] object-contain"
+        src={emblem.url}
+        alt=""
+        width={44}
+        height={44}
+        className="h-11 w-11 shrink-0 rounded-xl"
       />
+      <span className="ml-2.5 text-xl font-extrabold tracking-tight">StudentOS</span>
     </Link>
   );
 }
