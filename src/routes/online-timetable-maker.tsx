@@ -7,7 +7,7 @@ import { toolHead } from "@/lib/seo";
 const P = "/online-timetable-maker" as const;
 export const Route = createFileRoute("/online-timetable-maker")({
   staticData: { sitemap: true },
-  head: () => toolHead(P, "Online Timetable Maker", "Online Timetable Maker for Students — Free Weekly Class Schedule | StudentOS", "Make a weekly student timetable online for free. Add classes by day and time, view them in order and print your schedule."),
+  head: () => toolHead(P, "Online Timetable Maker", "Free Online Timetable Maker for Students", "Make a weekly student timetable online for free. Add classes by day and time, view them in order and print your schedule."),
   component: Page,
 });
 
@@ -68,6 +68,8 @@ function Page() {
     tool={<Maker />}
     steps={["Choose the day, subject, start and end time.", "Optionally add a room number or teacher.", "Press Add class. Classes are grouped by day and sorted by time.", "Use Print timetable to print it or save it as a PDF."]}
     about={[{ q: "Can I use it for study sessions too?", a: "Yes. Add revision blocks the same way as classes to build a full weekly study schedule." },
-      { q: "Is my timetable saved?", a: "It is saved in this browser, so it is still there when you come back on the same device." }]}
+      { q: "Is my timetable saved?", a: "It is saved in this browser, so it is still there when you come back on the same device. Clearing browser data removes it; it does not sync across devices." },
+      { q: "Can I edit a class time?", a: "Delete the old class and add it again with the new time. The end time must be later than the start time." },
+      { q: "How do I balance classes and revision?", a: "Add fixed classes first, then enter revision blocks in the gaps. Use a subject or note to identify the topic you want to study." }]}
     related={["/free-student-planner", "/student-attendance-calculator", "/exam-countdown"]} />;
 }

@@ -8,7 +8,7 @@ const description =
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
-    pageHead("/", "StudentOS | Student Productivity Platform", description, [
+    pageHead("/", "StudentOS – Free Student Planner & Study Tools", description, [
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       },
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
+        "@type": "SoftwareApplication",
         name: SITE_NAME,
         url: `${SITE_URL}/`,
         applicationCategory: "EducationalApplication",
@@ -92,7 +92,7 @@ function Home() {
         <div className="rounded-3xl bg-secondary p-8 sm:p-12">
           <h2 id="privacy-heading" className="text-2xl font-extrabold text-secondary-foreground sm:text-3xl">Private by design</h2>
           <p className="mt-3 max-w-2xl text-secondary-foreground">
-            Your tasks, notes, attendance and profile are saved only on your device. Nothing is sent to a server, and nothing is shown to search engines.
+            Your personal study data stays on your device. Public StudentOS pages can be discovered and indexed by search engines.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <OpenAppButton>Start planning</OpenAppButton>

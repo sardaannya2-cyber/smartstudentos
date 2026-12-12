@@ -6,7 +6,7 @@ import { useStored } from "@/components/tools/useStored";
 import { SITE_URL, toolHead } from "@/lib/seo";
 
 const P = "/free-student-planner" as const;
-const TITLE = "Free Student Planner – Homework, Timetable & More | StudentOS";
+const TITLE = "Free Student Planner Online – StudentOS";
 const DESC = "Plan smarter with StudentOS, a free online student planner. Track homework, manage your timetable, calculate attendance, plan exams and track study time.";
 export const Route = createFileRoute("/free-student-planner")({
   staticData: { sitemap: true },

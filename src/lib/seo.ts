@@ -48,7 +48,7 @@ export function toolHead(path: string, name: string, title: string, description:
   return pageHead(path, title, description, [
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
+      "@type": "SoftwareApplication",
       name,
       url: `${SITE_URL}${path}`,
       description,

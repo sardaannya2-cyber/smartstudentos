@@ -7,7 +7,7 @@ import { toolHead } from "@/lib/seo";
 const P = "/pomodoro-focus-timer" as const;
 export const Route = createFileRoute("/pomodoro-focus-timer")({
   staticData: { sitemap: true },
-  head: () => toolHead(P, "Pomodoro Focus Timer", "Pomodoro Focus Timer for Studying — Free 25/5 Study Timer | StudentOS", "Free Pomodoro timer for students: 25-minute focus sessions with 5 and 15-minute breaks. Track how many sessions you complete today."),
+  head: () => toolHead(P, "Pomodoro Focus Timer", "Free Pomodoro Timer for Studying – StudentOS", "Free Pomodoro timer for students: 25-minute focus sessions with 5 and 15-minute breaks. Track how many sessions you complete today."),
   component: Page,
 });
 
@@ -45,7 +45,7 @@ function Timer() {
 
   useEffect(() => {
     const mm = String(Math.floor(left / 60)).padStart(2, "0"), ss = String(left % 60).padStart(2, "0");
-    document.title = running ? `${mm}:${ss} · ${MODES[mode].label}` : "Pomodoro Focus Timer for Studying — Free 25/5 Study Timer | StudentOS";
+    document.title = running ? `${mm}:${ss} · ${MODES[mode].label}` : "Free Pomodoro Timer for Studying – StudentOS";
   }, [left, running, mode]);
 
   function switchMode(m: Mode) { setMode(m); setLeft(MODES[m].min * 60); }
@@ -75,6 +75,8 @@ function Page() {
     tool={<Timer />}
     steps={["Pick one task to work on and press Start.", "Work until the 25-minute timer ends, without checking your phone.", "Take the 5-minute break the timer switches to.", "After every fourth focus session the timer suggests a 15-minute break."]}
     about={[{ q: "What is the Pomodoro Technique?", a: "A time-management method developed by Francesco Cirillo that splits work into focused intervals separated by short breaks." },
-      { q: "Does the timer keep going in another tab?", a: "Yes. It counts from the clock, and the browser tab title shows the time left." }]}
+      { q: "Does the timer keep going in another tab?", a: "Yes. It counts from the clock, and the browser tab title shows the time left." },
+      { q: "Do breaks start automatically?", a: "The timer selects a five-minute break after a focus session, or a fifteen-minute break after every fourth session. Press Start to begin the selected break." },
+      { q: "What does the study time tracker save?", a: "It saves the number of completed focus sessions for the current day in this browser. It is not a record of partial sessions or a cross-device study history." }]}
     related={["/exam-countdown", "/homework-tracker", "/free-student-planner"]} />;
 }

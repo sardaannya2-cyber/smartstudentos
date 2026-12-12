@@ -8,7 +8,7 @@ import { toolHead } from "@/lib/seo";
 const P = "/homework-tracker" as const;
 export const Route = createFileRoute("/homework-tracker")({
   staticData: { sitemap: true },
-  head: () => toolHead(P, "Homework Tracker", "Homework Tracker — Free Online Assignment Tracker for Students | StudentOS", "Free online homework tracker. Log assignments by subject and due date, see what is overdue or due soon, and mark work as done."),
+  head: () => toolHead(P, "Homework Tracker", "Free Homework Tracker for Students", "Free online homework tracker. Log assignments by subject and due date, see what is overdue or due soon, and mark work as done."),
   component: Page,
 });
 
@@ -65,6 +65,8 @@ function Page() {
     tool={<Tracker />}
     steps={["Type the homework, the subject and pick the due date.", "Press Add. The list is sorted with the nearest deadline first.", "Overdue work is highlighted so you can catch up.", "Tick the box when you hand it in."]}
     about={[{ q: "What counts as due soon?", a: "Each item shows how many days are left, and work due today or tomorrow is labelled clearly." },
-      { q: "Can I plan when to do it?", a: "Use the Free Student Planner to schedule homework into specific days." }]}
+      { q: "Can I plan when to do it?", a: "Use the Free Student Planner to schedule homework into specific days. Entries in the two tools are separate, so add the task to your planner yourself." },
+      { q: "How do I track an assignment with several steps?", a: "Add separate entries for research, drafting and review, with their own due dates. Mark each step done as you finish it." },
+      { q: "Will my homework list appear on another device?", a: "No. It is saved only in this browser. There is no account or cross-device sync, and clearing browser data removes your list." }]}
     related={["/free-student-planner", "/exam-countdown", "/pomodoro-focus-timer"]} />;
 }

@@ -30,8 +30,9 @@ export function ToolPage(props: {
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">{props.heading ?? props.title}</h1>
         <p className="mt-4 text-lg text-muted-foreground">{props.intro}</p>
         <section aria-label={props.title} className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
+          <h2 className="sr-only">Use the {props.title}</h2>
           {props.tool}
-          <p className="mt-4 text-xs text-muted-foreground">Free, no sign-up. Anything you enter is saved only in this browser.</p>
+          <p className="mt-4 text-xs text-muted-foreground">Free, no sign-up. Your personal study data stays on this device.</p>
         </section>
         {props.extra}
         <section className="mt-12">
@@ -41,7 +42,7 @@ export function ToolPage(props: {
           </ol>
         </section>
         <section className="mt-12">
-          <h2 className="text-2xl font-extrabold">Good to know</h2>
+          <h2 className="text-2xl font-extrabold">Frequently asked questions</h2>
           {props.about.map((x) => (
             <div key={x.q} className="mt-5">
               <h3 className="text-lg font-bold">{x.q}</h3>

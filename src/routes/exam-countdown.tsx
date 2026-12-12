@@ -8,7 +8,7 @@ import { toolHead } from "@/lib/seo";
 const P = "/exam-countdown" as const;
 export const Route = createFileRoute("/exam-countdown")({
   staticData: { sitemap: true },
-  head: () => toolHead(P, "Exam Countdown", "Exam Countdown Timer — Days Left Until Your Exams | StudentOS", "Free exam countdown for students. Add your exam dates and see how many days and weeks are left to prepare for each one."),
+  head: () => toolHead(P, "Exam Countdown", "Free Exam Countdown Planner – StudentOS", "Free exam countdown for students. Add your exam dates and see how many days and weeks are left to prepare for each one."),
   component: Page,
 });
 
@@ -62,6 +62,8 @@ function Page() {
     tool={<Countdown />}
     steps={["Enter the exam name and its date.", "Press Add exam. Exams are listed from soonest to latest.", "Exams within the next 7 days are highlighted.", "Delete an exam once it's over, or leave it marked Finished."]}
     about={[{ q: "How should I use the days left?", a: "Divide your syllabus across the days remaining and block revision time with the timetable maker." },
-      { q: "Does it count today?", a: "No. \"1 day\" means the exam is tomorrow, and \"Today\" means it is today." }]}
+      { q: "Does it count today?", a: "No. \"1 day\" means the exam is tomorrow, and \"Today\" means it is today." },
+      { q: "Can I track more than one exam?", a: "Yes. Add each exam separately. They appear in date order, and exams within the next seven days are highlighted." },
+      { q: "Does this exam planner send reminders?", a: "No. It shows the countdown when you open the page; it does not send notifications. Reopen or refresh the page for a new day's countdown." }]}
     related={["/pomodoro-focus-timer", "/online-timetable-maker", "/homework-tracker"]} />;
 }

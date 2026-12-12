@@ -7,7 +7,7 @@ import { toolHead } from "@/lib/seo";
 const P = "/student-attendance-calculator" as const;
 export const Route = createFileRoute("/student-attendance-calculator")({
   staticData: { sitemap: true },
-  head: () => toolHead(P, "Student Attendance Calculator", "Student Attendance Calculator — Percentage & Classes Needed | StudentOS", "Calculate your attendance percentage, how many classes you must attend to reach 75% (or any target) and how many you can miss."),
+  head: () => toolHead(P, "Student Attendance Calculator", "Student Attendance Calculator – Free Online", "Calculate your attendance percentage, how many classes you must attend to reach 75% (or any target) and how many you can miss."),
   component: Page,
 });
 
@@ -49,9 +49,11 @@ function Page() {
   return <ToolPage path={P} title="Student Attendance Calculator"
     intro="Find your current attendance percentage and exactly how many classes you need to attend, or can afford to miss, to stay above your target."
     tool={<Calc />}
-    steps={["Enter how many classes you attended.", "Enter the total number of classes held so far.", "Set your required percentage (many colleges use 75%).", "Read your percentage and the classes needed or allowed to miss."]}
+    steps={["Enter how many classes you attended.", "Enter the total number of classes held so far.", "Set the attendance percentage required by your school or college.", "Read your percentage and the classes needed or allowed to miss."]}
     about={[{ q: "How is attendance percentage calculated?", a: "Attendance % = classes attended ÷ total classes × 100. For example, 30 of 40 classes is 75%." },
       { q: "How are classes needed worked out?", a: "It finds the smallest number of extra classes, all attended, that brings attended ÷ total up to your target." },
-      { q: "Track every subject", a: "The full StudentOS workspace lets you mark present or absent per subject and keeps a running percentage." }]}
+      { q: "Track every subject", a: "The full StudentOS workspace lets you mark present or absent per subject and keeps a running percentage." },
+      { q: "Can I use a target other than 75%?", a: "Yes. Enter a target from 1 to 100 based on your school's or college's actual requirement. Calculate each subject separately if their rules differ." },
+      { q: "What assumptions does the calculation make?", a: "Every class counts equally. Classes needed assumes you attend every upcoming class; classes you can miss assumes you miss those next classes. Check official records and attendance rules before deciding to skip a class." }]}
     related={["/online-timetable-maker", "/free-student-planner", "/exam-countdown"]} />;
 }
