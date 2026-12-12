@@ -1,14 +1,15 @@
+
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { OpenAppButton, SiteLayout } from "@/components/site/SiteLayout";
 import { breadcrumb, pageHead, SITE_NAME, SITE_URL, OG_IMAGE } from "@/lib/seo";
 
 const description =
-  "StudentOS is a free online student planner and productivity platform. Track homework, manage your timetable, calculate attendance, plan exams and track study time.";
+  "Free student planner by StudentOS. Organize homework, create a study timetable, calculate attendance, plan exams and track study time online. Free with no sign-up.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
-    pageHead("/", "StudentOS – Free Student Planner & Study Tools", description, [
+    pageHead("/", "Free Student Planner Online | StudentOS", description, [
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -26,77 +27,161 @@ export const Route = createFileRoute("/")({
         operatingSystem: "Any (web browser)",
         image: OG_IMAGE,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-        audience: { "@type": "EducationalAudience", educationalRole: "student" },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+        },
       },
-      { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` },
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+      },
       breadcrumb([{ name: "Home", path: "/" }]),
     ]),
   component: Home,
 });
 
 const tools = [
-  { title: "Homework tracker", text: "Add tasks, tick them off and see your daily progress at a glance." },
-  { title: "Student timetable maker", text: "Plan your study sessions by time so every day has a clear shape." },
-  { title: "Attendance calculator", text: "Mark present or absent per subject and see your attendance percentage instantly." },
-  { title: "Exam preparation planner", text: "Add exam dates and get a live countdown of the days left to prepare." },
-  { title: "Study time tracker", text: "Run 25, 45 or 60 minute focus sessions and track total study minutes." },
-  { title: "Quick notes", text: "Save short notes and reminders right next to your plans." },
+  {
+    title: "Homework Tracker",
+    text: "Add homework tasks, mark them complete and monitor your daily progress.",
+  },
+  {
+    title: "Student Timetable Maker",
+    text: "Create a study timetable and organize your daily study sessions.",
+  },
+  {
+    title: "Attendance Calculator",
+    text: "Calculate your subject-wise attendance percentage instantly.",
+  },
+  {
+    title: "Exam Planner",
+    text: "Organize upcoming exams and track the days remaining for preparation.",
+  },
+  {
+    title: "Study Time Tracker",
+    text: "Track your study sessions and monitor your total study time.",
+  },
+  {
+    title: "Free Student Planner",
+    text: "Manage your daily study tasks and keep your academic schedule organized.",
+  },
 ];
 
 function Home() {
   return (
     <SiteLayout>
       <section className="mx-auto max-w-6xl px-5 pb-12 pt-16 sm:pt-24">
-        <p className="text-sm font-bold uppercase tracking-wider text-primary">For school, college and university students</p>
-        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-          StudentOS — Everything You Need as a Student.
-        </h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-          StudentOS is a free student productivity website that brings your planner, timetable, homework, attendance, exams and study time together in one simple workspace.
+        <p className="text-sm font-bold uppercase tracking-wider text-primary">
+          For school, college and university students
         </p>
+
+        <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
+          Free Student Planner for Homework, Timetables & Exams
+        </h1>
+
+        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+          StudentOS is a free online student planner that helps you organize
+          homework, create study timetables, calculate attendance, plan exams
+          and track study time in one simple workspace.
+        </p>
+
         <div className="mt-8 flex flex-wrap gap-3">
           <OpenAppButton />
-          <Link to="/features" className="inline-flex items-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold">
+
+          <Link
+            to="/free-student-planner"
+            className="inline-flex items-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground"
+          >
+            Try Free Student Planner
+          </Link>
+
+          <Link
+            to="/features"
+            className="inline-flex items-center rounded-xl border border-border bg-card px-5 py-3 text-sm font-bold"
+          >
             See all features
           </Link>
         </div>
-        <p className="mt-4 text-sm text-muted-foreground">No sign-up needed. Your data stays in your own browser.</p>
+
+        <p className="mt-4 text-sm text-muted-foreground">
+          Free to use. No sign-up needed. Your data stays in your own browser.
+        </p>
       </section>
 
-      <section aria-labelledby="tools-heading" className="mx-auto max-w-6xl px-5 py-12">
-        <h2 id="tools-heading" className="text-2xl font-extrabold sm:text-3xl">One online student planner, six tools</h2>
+      <section
+        aria-labelledby="tools-heading"
+        className="mx-auto max-w-6xl px-5 py-12"
+      >
+        <h2
+          id="tools-heading"
+          className="text-2xl font-extrabold sm:text-3xl"
+        >
+          Everything You Need in One Free Student Planner
+        </h2>
+
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((t) => (
-            <article key={t.title} className="rounded-2xl border border-border bg-card p-6 shadow-xs">
+            <article
+              key={t.title}
+              className="rounded-2xl border border-border bg-card p-6 shadow-xs"
+            >
               <h3 className="text-lg font-bold">{t.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
             </article>
           ))}
         </div>
+
         <p className="mt-6 text-sm">
-          <Link to="/features" className="font-bold text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/features"
+            className="font-bold text-primary underline-offset-4 hover:underline"
+          >
             Learn how each StudentOS feature works →
           </Link>
           {" · "}
-          <Link to="/free-student-planner" className="font-bold text-primary underline-offset-4 hover:underline">
+          <Link
+            to="/free-student-planner"
+            className="font-bold text-primary underline-offset-4 hover:underline"
+          >
             Use the free student planner →
           </Link>
           {" · "}
-          <Link to="/tools" className="font-bold text-primary underline-offset-4 hover:underline">
-            Try the free tools without opening the app →
+          <Link
+            to="/tools"
+            className="font-bold text-primary underline-offset-4 hover:underline"
+          >
+            Explore free student tools →
           </Link>
         </p>
       </section>
 
-      <section aria-labelledby="privacy-heading" className="mx-auto max-w-6xl px-5 py-12">
+      <section
+        aria-labelledby="privacy-heading"
+        className="mx-auto max-w-6xl px-5 py-12"
+      >
         <div className="rounded-3xl bg-secondary p-8 sm:p-12">
-          <h2 id="privacy-heading" className="text-2xl font-extrabold text-secondary-foreground sm:text-3xl">Private by design</h2>
+          <h2
+            id="privacy-heading"
+            className="text-2xl font-extrabold text-secondary-foreground sm:text-3xl"
+          >
+            Private by Design
+          </h2>
+
           <p className="mt-3 max-w-2xl text-secondary-foreground">
-            Your personal study data stays on your device. Public StudentOS pages can be discovered and indexed by search engines.
+            Your personal study data stays on your device. Public StudentOS
+            pages can be discovered and indexed by search engines.
           </p>
+
           <div className="mt-6 flex flex-wrap gap-3">
-            <OpenAppButton>Start planning</OpenAppButton>
-            <Link to="/about" className="inline-flex items-center rounded-xl bg-card px-5 py-3 text-sm font-bold">
+            <OpenAppButton>Start Planning</OpenAppButton>
+
+            <Link
+              to="/about"
+              className="inline-flex items-center rounded-xl bg-card px-5 py-3 text-sm font-bold"
+            >
               About StudentOS
             </Link>
           </div>
