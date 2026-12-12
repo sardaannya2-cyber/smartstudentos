@@ -21,6 +21,8 @@ export function calcAttendance(
   }
 
   if (
+    !Number.isInteger(attended) ||
+    !Number.isInteger(total) ||
     total <= 0 ||
     attended < 0 ||
     attended > total ||
@@ -42,12 +44,16 @@ export function calcAttendance(
       needed = Infinity;
     } else {
       needed = Math.ceil(
-        (targetRatio * total - attended) / (1 - targetRatio) - 1e-9
+        (targetRatio * total - attended) /
+          (1 - targetRatio) - 1e-9
       );
     }
   } else {
-    canSkip = Math.floor(
-      attended / targetRatio - total + 1e-9
+    canSkip = Math.max(
+      0,
+      Math.floor(
+        attended / targetRatio - total + 1e-9
+      )
     );
   }
 
@@ -58,22 +64,40 @@ export function calcAttendance(
   };
 }
 
-/** Whole days from today to an ISO date (YYYY-MM-DD). */
-export function daysUntil(isoDate: string, today: Date): number {
+/**
+ * Whole days from today to an ISO date (YYYY-MM-DD).
+ * Returns a negative number for past dates.
+ */
+export function daysUntil(
+  isoDate: string,
+  today: Date
+): number {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
     return NaN;
   }
 
-  const d = new Date(`${isoDate}T00:00:00`);
-  const t = new Date(today);
+  const [year, month, day] = isoDate.split("-").map(Number);
 
-  if (Number.isNaN(d.getTime()) || Number.isNaN(t.getTime())) {
+  const targetDate = new Date(Date.UTC(year, month - 1, day));
+
+  // Reject invalid calendar dates such as February 30.
+  if (
+    targetDate.getUTCFullYear() !== year ||
+    targetDate.getUTCMonth() !== month - 1 ||
+    targetDate.getUTCDate() !== day ||
+    Number.isNaN(today.getTime())
+  ) {
     return NaN;
   }
 
-  t.setHours(0, 0, 0, 0);
+  const todayDate = Date.UTC(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  );
 
   return Math.round(
-    (d.getTime() - t.getTime()) / 86400000
+    (targetDate.getTime() - todayDate) / 86400000
   );
 }
+
