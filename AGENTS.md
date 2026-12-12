@@ -40,3 +40,4 @@ use the editor.
 - Standalone tool pages keep their data in localStorage keys `studentos_tools_*`, separate from the workspace; why: the vanilla workspace owns `studentos_v3_*`.
 - Browser-local tool state reads after mount and tolerates storage write failures; why: stable server rendering and usable controls when storage is unavailable.
 - The public header and workspace sidebar import the emblem through a CDN asset pointer, with a matching raster favicon in public/; why: lightweight image delivery and consistent branding.
+- Public sharing metadata uses one CDN image pointer through OG_IMAGE in src/lib/seo.ts; why: consistent, share-sized branding across public pages.

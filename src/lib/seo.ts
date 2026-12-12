@@ -1,8 +1,10 @@
+import sharingImage from "@/assets/studentos-sharing.jpg.asset.json";
+
 export const SITE_URL = "https://smartstudentos.lovable.app";
 export const SITE_NAME = "StudentOS";
 /** Google Search Console verification token (the content value of the meta tag). Leave empty to omit the tag. */
 export const GOOGLE_SITE_VERIFICATION = "mCSdTnp7hkZ1U9fFQswe5M_IA89gE83gRjNdyCPzGio";
-export const OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const OG_IMAGE = `${SITE_URL}${sharingImage.url}`;
 
 /** Full head() for a public marketing page: title, description, social cards and canonical. */
 export function pageHead(path: string, title: string, description: string, jsonLd: object[] = []) {
