@@ -76,7 +76,7 @@ export function daysUntil(
     return NaN;
   }
 
-  const [year, month, day] = isoDate.split("-").map(Number);
+  const [year = NaN, month = NaN, day = NaN] = isoDate.split("-").map(Number);
 
   const targetDate = new Date(Date.UTC(year, month - 1, day));
 

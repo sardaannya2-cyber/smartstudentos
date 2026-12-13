@@ -7,7 +7,7 @@ import { toolHead } from "@/lib/seo";
 
 const P = "/student-attendance-calculator" as const;
 
-export const Route = createFileRoute(P)({
+export const Route = createFileRoute("/student-attendance-calculator")({
   staticData: { sitemap: true },
   head: () =>
     toolHead(
